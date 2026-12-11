@@ -56,7 +56,7 @@ export class LoginPageComponent implements OnInit {
     };
     this._user.Login(loginDTO).subscribe({
       next: (response) => {
-        localStorage.setItem('token', response.result);
+        localStorage.setItem('auth_token', response.result);
         this.router.navigate(['/user']);
       },
       error: (err) => {

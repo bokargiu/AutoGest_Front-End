@@ -27,10 +27,10 @@ export class AuthService {
      }
   }
   Logout(){
-    localStorage.removeItem("token");
+    localStorage.removeItem("auth_token");
     this.router.navigate(["/login"])
   }
   getToken(){
-    return localStorage.getItem("token");
+    return localStorage.getItem("auth_token");
   }
 }
