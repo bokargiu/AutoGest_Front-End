@@ -2,8 +2,6 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
 
-export const TOKEN_KEY = 'auth_token';
-
 @Injectable({
   providedIn: 'root'
 })
@@ -30,10 +28,10 @@ export class AuthService {
      }
   }
   Logout(){
-    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem('auth:token');
     this.router.navigate(["/login"])
   }
   getToken(){
-    return localStorage.getItem(TOKEN_KEY);
+    return localStorage.getItem('auth:token');
   }
 }

@@ -13,7 +13,7 @@ import { Button } from "primeng/button";
 import { DividerModule } from "primeng/divider";
 import { Router, RouterLink } from "@angular/router";
 import { LoginDTO, UserServiceService } from 'src/app/Services/UserService/user-service.service';
-import { AuthService, TOKEN_KEY } from 'src/app/Services/AuthService/auth.service';
+import { AuthService } from 'src/app/Services/AuthService/auth.service';
 
 @Component({
   selector: 'app-login-page',
@@ -56,7 +56,7 @@ export class LoginPageComponent implements OnInit {
     };
     this._user.Login(loginDTO).subscribe({
       next: (response) => {
-        localStorage.setItem(TOKEN_KEY, response.result);
+        localStorage.setItem('auth:token', response.result);
         this.router.navigate(['/user']);
       },
       error: (err) => {
