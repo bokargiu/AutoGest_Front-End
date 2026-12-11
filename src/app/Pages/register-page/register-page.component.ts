@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { InputTextModule } from "primeng/inputtext";
 import { UserServiceService } from 'src/app/Services/UserService/user-service.service';
+import { TOKEN_KEY } from 'src/app/Services/AuthService/auth.service';
 
 @Component({
   selector: 'app-register-page',
@@ -33,7 +34,7 @@ export class RegisterPageComponent {
     this.userService.SingUpAndLogin(this.username, this.email, this.password).subscribe({
       next: (response) => {
         console.log("Registro feito com sucesso!");
-        localStorage.setItem('token', response.result);
+        localStorage.setItem(TOKEN_KEY, response.result);
         this.router.navigate(['/user']);
       },
       error: (err) => {
