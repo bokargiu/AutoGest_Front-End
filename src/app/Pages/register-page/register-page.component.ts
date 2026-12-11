@@ -33,7 +33,7 @@ export class RegisterPageComponent {
     this.userService.SingUpAndLogin(this.username, this.email, this.password).subscribe({
       next: (response) => {
         console.log("Registro feito com sucesso!");
-        localStorage.setItem('token', response.result);
+        localStorage.setItem('auth_token', response.result);
         this.router.navigate(['/user']);
       },
       error: (err) => {
